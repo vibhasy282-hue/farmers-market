@@ -1,0 +1,71 @@
+:root{
+  --bg:#f2f6ea; --surface:#ffffff; --ink:#14301f; --muted:#4d6354;
+  --green:#1f5a38; --beet:#a3214f; --squash:#f2b632; --board:#14301f; --board-ink:#f7f3df;
+  --line:#c9d6bd;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1c14; --surface:#172a1e; --ink:#eef3e4; --muted:#a6b8a9;
+    --green:#7fd19b; --beet:#ff8fb0; --squash:#f2b632; --board:#0a140e; --board-ink:#f7f3df; --line:#2b4535;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1c14; --surface:#172a1e; --ink:#eef3e4; --muted:#a6b8a9;
+  --green:#7fd19b; --beet:#ff8fb0; --squash:#f2b632; --board:#0a140e; --board-ink:#f7f3df; --line:#2b4535; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beet);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--green)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{color:var(--beet)}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:28px 0 56px}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.02em;color:var(--green)}
+.hero p.lead{font-size:1.2rem;max-width:34ch;margin:18px 0 24px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--green)}
+.btn.primary{background:var(--green);color:var(--bg)}
+.btn.primary:hover{background:var(--beet);border-color:var(--beet)}
+.btn.ghost:hover{border-color:var(--beet);color:var(--beet)}
+
+.board{background:var(--board);color:var(--board-ink);border-radius:10px;padding:22px 24px;border:6px solid var(--squash);transform:rotate(1.2deg);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.board h2{font-size:1.5rem;color:var(--squash);margin-bottom:4px}
+.board small{display:block;opacity:.75;margin-bottom:14px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;align-items:baseline;gap:8px;padding:7px 0;font:700 1.15rem "Bricolage Grotesque",sans-serif}
+.board li::after{content:"";order:1;flex:1;border-bottom:2px dotted rgba(247,243,223,.4)}
+.board li span.p{order:2;color:var(--squash)}
+
+section{padding:48px 0;border-top:2px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--green);margin-bottom:20px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.info h3{font-size:1.2rem;color:var(--beet);margin-bottom:6px}
+.info p{margin:0;color:var(--muted)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:600 .95rem "Source Sans 3",sans-serif;padding:8px 16px;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--green);color:var(--bg)}
+.vendors{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.v{background:var(--surface);border:2px solid var(--line);border-radius:6px 22px 6px 22px;padding:18px}
+.v h3{font-size:1.2rem}
+.v .tag{display:inline-block;margin-top:2px;font-weight:600;color:var(--beet);font-size:.9rem}
+.v p{margin:8px 0 0;color:var(--muted);font-size:.98rem}
+
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+#msg{font-weight:600;color:var(--green);min-height:1.5em}
+footer{padding:36px 0 48px;color:var(--muted);border-top:2px solid var(--line)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.board{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

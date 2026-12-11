@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Riverside Farmers Market</title>
+<meta name="description" content="Riverside Farmers Market: weekly produce, market hours, vendors and how to apply to sell.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Riverside Farmers Market</a>
+    <nav aria-label="Main">
+      <a href="#visit">Visit</a><a href="#vendors">Vendors</a><a href="#sell">Sell with us</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Grown nearby. Sold by the people who grew it.</h1>
+        <p class="lead">Every Saturday, local farmers, bakers and makers set up along the river. Come hungry.</p>
+        <div class="btns">
+          <a class="btn primary" href="#visit">Plan your visit</a>
+          <a class="btn ghost" href="#vendors">Meet the vendors</a>
+        </div>
+      </div>
+      <aside class="board" aria-label="This week's produce and prices">
+        <h2>This week</h2>
+        <small>Prices are typical; vendors set their own.</small>
+        <ul>
+          <li><span>Heirloom tomatoes</span><span class="p">$4/lb</span></li>
+          <li><span>Sweet corn</span><span class="p">$6/dozen</span></li>
+          <li><span>Peaches</span><span class="p">$3.50/lb</span></li>
+          <li><span>Farm eggs</span><span class="p">$7/dozen</span></li>
+          <li><span>Sourdough loaf</span><span class="p">$9</span></li>
+          <li><span>Wildflower honey</span><span class="p">$12/jar</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section id="visit">
+      <h2>Visit the market</h2>
+      <div class="info">
+        <div><h3>When</h3><p>Saturdays, 8 am to 1 pm<br>May through October</p></div>
+        <div><h3>Where</h3><p>Riverside Park lot<br>120 Water Street</p></div>
+        <div><h3>Getting here</h3><p>Free parking on Mill Street. Bike racks at the north gate. Dogs on leash welcome.</p></div>
+        <div><h3>Payment</h3><p>Cash, cards, and SNAP/EBT accepted at the info tent.</p></div>
+      </div>
+    </section>
+
+    <section id="vendors">
+      <h2>Vendors</h2>
+      <div class="filters" role="group" aria-label="Filter vendors by category">
+        <button aria-pressed="true" data-f="all">All</button>
+        <button aria-pressed="false" data-f="Produce">Produce</button>
+        <button aria-pressed="false" data-f="Baked goods">Baked goods</button>
+        <button aria-pressed="false" data-f="Dairy and eggs">Dairy and eggs</button>
+        <button aria-pressed="false" data-f="Crafts">Crafts</button>
+      </div>
+      <div class="vendors" id="list"></div>
+    </section>
+
+    <section id="sell">
+      <h2>Sell at the market</h2>
+      <p style="max-width:52ch;margin-top:-6px;margin-bottom:22px;color:var(--muted)">We welcome farms and makers within 60 miles. Tell us what you grow or make and we’ll reply within a week.</p>
+      <form id="f">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>What do you sell?
+          <select name="cat"><option>Produce</option><option>Baked goods</option><option>Dairy and eggs</option><option>Crafts</option><option>Other</option></select>
+        </label>
+        <label>About your farm or business<textarea name="about"></textarea></label>
+        <button class="btn primary" type="submit" style="cursor:pointer;font:600 1.05rem inherit">Send application</button>
+        <div id="msg" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>Riverside Farmers Market · Questions? hello@riversidemarket.example</footer>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
